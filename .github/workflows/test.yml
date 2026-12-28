@@ -1,0 +1,29 @@
+name: Test
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Arch Linux / Qt 6
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 20
+    steps:
+      - name: Install build and test dependencies
+        run: |
+          pacman -Syu --noconfirm --needed git base-devel cmake dbus qt6-base qt6-declarative qt6-svg ttf-dejavu
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare unprivileged user
+        run: |
+          useradd -m tester
+          chown -R tester .
+      - name: Build, test offscreen and check installation
+        run: |
+          su tester -c 'LANG=C.UTF-8 QT_QUICK_BACKEND=software dbus-run-session -- bin/test -V'
+          su tester -c 'cmake --install build --prefix "$HOME/.local" && test -x "$HOME/.local/bin/nuphy-control"'

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=NuPhy Control
+Name[ru]=NuPhy Control
+Comment=Configure the Air96 V2 keyboard, macros and RGB
+Comment[ru]=Раскладка, макросы и подсветка Air96 V2
+Exec=nuphy-control
+Icon=nuphy-control
+Terminal=false
+Categories=Utility;
+Keywords=NuPhy;Air96;VIA;RGB;keyboard;
+StartupWMClass=nuphy-control

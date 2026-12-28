@@ -1,0 +1,4 @@
+# bInterfaceNumber belongs to the USB interface. The VID/PID and release
+# number belong to the parent device, so these checks need separate rules.
+SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{bInterfaceNumber}=="01", ENV{.NUPHY_VIA_IF}="1"
+ENV{.NUPHY_VIA_IF}=="1", ATTRS{idVendor}=="19f5", ATTRS{idProduct}=="3266", ATTRS{bcdDevice}=="0492", TAG+="uaccess"
